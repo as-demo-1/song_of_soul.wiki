@@ -34,7 +34,7 @@
   - EnemyDamager  敌人伤害层，对象仅有玩家。
 
 damager的伤害判定以onTriggerEnter作为基础。将游戏的damager分为多个layer的目的和优点：1.不在onTriggerEnter中重复判断目标是否为攻击对象。（即通过layer检测的目标一定是攻击对象）。2.每个damager只需要确定layer，不需要手动设置layerMask确定伤害对象。3.damager和其他layer可以自由组合游戏物体，如Attackable,带上midDamager即为掉落尖刺，带上EnermyDamager即为可攻击的敌方子弹。
-缺点：作为damager的trigger存在layer的限制，如果需要与伤害对象外的layer有交互，需要其他layer的碰撞体来实现。一般来说作为作为damager的trigger除了伤害判定之外，不做其他用途。
+缺点：作为damager的trigger存在layer的限制，如果需要与伤害对象外的layer有交互，需要其他layer的碰撞体来实现。一般来说作为damager的trigger除了伤害判定之外，不做其他用途。
 ***
   - 
   - 
