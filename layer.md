@@ -14,18 +14,20 @@
 ***
   - Ground  地面层，大部分有碰撞的场景物体都在此层。
   - Rope  绳子，用于攀爬。
-  - Gear  机关，一般只与玩家的攻击交互，例如电梯机关。
-  - DamableBullet  可摧毁的子弹，例如掉落尖刺，可以与玩家攻击和地面层交互。
+  - Attackable  可被玩家攻击的物体，也可与地面层交互。例如掉落尖刺，电梯机关。
   - 
   - 
   - 
   - 
-  - Player
-  - Enemy
+  - 
+  - Player 玩家层，决定玩家的碰撞对象。
+  - Enemy 敌人层，决定敌人的碰撞对象。
   - 
   - 
   - 
   - 
+***
+下方为伤害判定层，仅用于伤害判定。所有用于判定伤害的trigger，应该处于下面的layer之一。例子：Enermy需要处于EnermyDamager的trigger，才能对玩家造成伤害。
   - PlayerDamager
   - PlayerBulletDamager
   - MidDamager
