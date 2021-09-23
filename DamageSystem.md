@@ -1,0 +1,3 @@
+# 伤害系统介绍
+伤害系统由两个基类组成：Damager和Damageable(为避免名字过长缩写为Damable)
+Damager能够造成伤害，绑定在特定layer，有trigger的游戏物体上。
