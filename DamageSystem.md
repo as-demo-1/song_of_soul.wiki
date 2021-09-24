@@ -39,7 +39,23 @@ protected virtual void OnTriggerEnter2D(Collider2D collision)//根据gameobjrect
 ```
 注意，上面的 damageable.takeDamage(Damager d)和 damager.makeDamage(Damageable d)两个方法分别决定了damable受到伤害时的效果、damager造成伤害时的效果。子类主要通过重写这两个方法来实现多态。
 
-## Damager
-重写makeDamage()为空，只造成伤害，无其他效果。
+### Damager
+重写makeDamage方法为空，只造成伤害，无其他效果。
 
-##TwoTargetDamager
+### TwoTargetDamager
+makeDamage方法同Damager，重写了getDamage方法，用于对两个不同的目标返回两个伤害。例如尖刺，对玩家造成一点伤害但秒杀怪物。
+
+### RebornDamager
+重写makeDamage方法，对特定layer造成伤害后将其送到重生点。例子：尖刺。
+
+## DamageableBase
+Damable的抽象基类
+
+### Damable
+重写takeDamage方法，受到攻击后触发受击效果。
+
+### LfitMoveButton
+电梯内部控制上下移动的开关，由玩家攻击触发。重写takeDamage方法，在父类基础上新增对电梯的指令。
+
+### LiftFloorGear
+电梯在各个楼层的开关，与上同理。
