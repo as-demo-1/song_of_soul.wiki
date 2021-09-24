@@ -63,3 +63,12 @@ Damable的抽象基类
 
 ### LiftFloorGear
 电梯在各个楼层的开关，与上同理。
+
+### HpDamable
+拥有生命值及其相关方法，重写takeDamage方法，在父类基础上减少生命值、被击退等等。
+
+### InvulnerableDamable
+重写takeDamage方法，在父类基础上新增受击后一段时间无敌。
+
+### OneDirectDamable
+重写takeDamage方法，只收到一个方向的伤害，对不同方向的伤害可以有不同反应。例子：单向门，特殊怪物。
