@@ -15,7 +15,9 @@ Damable能够响应伤害，绑定在能够与damager layer互动，有collider�
 ## Damable类图
 ![](https://github.com/Iambananayeah/first/blob/master/DamageWiki_pics/Damable%20.png?raw=true)
 
-## DamagerBase
+## Damager介绍
+
+### DamagerBase
 Damager的抽象基类，这是DamagerBase中的OnTriggerEnter2D（）方法，若无必要，这个方法不会在子类中重写。
 ``` 
 protected virtual void OnTriggerEnter2D(Collider2D collision)//根据gameobjrect的layer和project setting 确定哪些layer参与碰撞
@@ -48,7 +50,9 @@ makeDamage方法同Damager，重写了getDamage方法，用于对两个不同的
 ### RebornDamager
 重写makeDamage方法，对特定layer造成伤害后将其送到重生点。例子：尖刺。
 
-## DamageableBase
+## Damable介绍
+
+### DamageableBase
 Damable的抽象基类
 
 ### Damable
