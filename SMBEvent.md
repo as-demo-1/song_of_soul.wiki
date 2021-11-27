@@ -8,7 +8,7 @@ PlayerSMBEvents继承于unity的StateMachineBehaviour基类，所以可以被添
 
 ### 注意：
 * 大部分情况下，主角animator上每一个state都应该在SMBStateData中配置一个state，时间为零。作为主角animator进入此动画时的主角行为状态；
-* animator上state的时间是由动画clip的长短来决定的，如果修改动画时不是整体改变动画clip的长度。那么可能事件点和动画对不上，比如修改攻击动画的后摇长度时，在动画clip上将一部分片图片后移一段距离，这样该state的整体时间点都会有问题，因为时间点是normalizedtime。如果整体修改动画的长度比如修改采样率，那么normalizedtime也不会有改变；
+* animator上state的时间是由动画clip的长短来决定的，如果修改动画时不是整体改变动画clip的长度。那么可能事件点和动画表现对不上，比如修改攻击动画的后摇长度时，在动画clip上将一部分片图片后移一段距离，这样该state的整体时间点都会有问题，因为时间点是normalizedtime。如果整体修改动画的长度比如修改采样率，那么normalizedtime也不会有改变；
 * 相当于是animationclip的动画事件的简陋版，可以用动画事件代替；
 * 修该类名会使该类上所有序列化数据丢失。
 
