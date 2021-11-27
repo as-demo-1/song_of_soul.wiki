@@ -23,7 +23,7 @@ PlayerController是控制player行为以及动画切换的类，与player动画�
 animator上的SMBEvent事件在此类中进行一些逻辑控制，比如主角idle状态下可走跑攻击。State后续会映射至animator的parameters中，控制animator的切换。
 
 ###  PlayerStatusBehaviour
-主角的animator行为控制写在此处，新增State行为可以在enum中增加，并在animator上配置字段控制行为的切换。最后在相应的函数中写出对该state下主角行为的控制。
+主角的animator行为控制写在此处，新增state行为可以在enum中增加，并在animator上配置字段控制行为的切换。最后在相应的函数中写出对该state下主角行为的控制。
 
 ### PlayerAnimatorParamsMapping
 主角新增animator上的parameter时请写在此处，并写下控制代码。比如说按键或者status状态
