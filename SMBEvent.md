@@ -14,5 +14,5 @@ PlayerSMBEvents继承于unity的StateMachineBehaviour基类，所以可以被添
 
 # SMBEvent和SMBEventTimeStamp
 * SMBEvent是PlayerSMBEvents上的动画事件的抽象基类，SMBEventTimeStamp继承于SMBEvent，意思是时间点事件，在state运行至相应的时间点时触发事件；
-* 需要拓展更多事件。继承SMBEventTimeStamp并实现事件触发时的行为接口后，在PlayerSMBEvents类里添加该类事件的list并加入初始化函数中；
+* 如需要拓展更多事件。继承SMBEventTimeStamp并实现事件触发时的行为接口后，在PlayerSMBEvents类里添加该类事件的list并加入初始化函数中；
 
