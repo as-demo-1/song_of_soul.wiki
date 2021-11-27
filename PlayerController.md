@@ -1,0 +1,17 @@
+# PlayerController
+PlayerController是控制player行为以及动画切换的类，与player动画切换，行为控制，角色功能的相关的在此类中控制或者调用。
+
+## PlayerAnimatorStatesControl
+animator上的SMBEvent事件在此类中进行一些逻辑控制，比如主角idle状态下可走跑攻击。后续State会映射至animator的parameters中，控制animator的切换。
+
+## PlayerStatusBehaviour
+主角的animator行为控制写在此处，新增State行为可以在enum中增加，并在animator上配置字段控制行为的切换。最后在相应的函数中增加对该state下主角行为的控制。
+
+## PlayerAnimatorParamsMapping
+主角新增animator上的parameter时请写在此处，并写下控制代码。比如说按键或者status状态
+
+## PlayerStatusDic
+主角一些行为状态status（区别于主角的state），可以理解为主角的一些flag比如攻击状态中设置硬直的flag。最终将会映射至animator上并控制行为切换
+* 如需要新增flag写在构造函数中；
+* 可在animator的行为PlayerSMBEvents上配置此字段；
+* 考虑将其与主角的state一起，共同控制主角动画的切换。
