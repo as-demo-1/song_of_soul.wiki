@@ -16,3 +16,13 @@ PlayerSMBEvents继承于unity的StateMachineBehaviour基类，所以可以被添
 * SMBEvent是PlayerSMBEvents上的动画事件的抽象基类，SMBEventTimeStamp继承于SMBEvent，意思是时间点事件，在state运行至相应的时间点时触发事件；
 * 如需要拓展更多事件。继承SMBEventTimeStamp并实现事件触发时的行为接口后，在PlayerSMBEvents类里添加该类事件的list并加入初始化函数中；
 
+# Animator和主角的行为控制
+利用animator的动画切换和SMBEvent，来共同控制主角的行为。思路为：
+1. animator上的SMBEvent，切换控制类中的主角的state字段来表示主角不同的状态，最后在行为类中处理不同状态下的行为；注意主角同时只能有一个state；
+2. animator上实时映射玩家的输入按键为parameters，作为控制动画切换的一部分条件；
+3. animator上的SMBEvent，修改控制类中的主角的status字段，提供一种额外的控制动画切换的条件；
+4. 另外的一些主角的状态属性，比如速度，是否落地，二段跳剩余次数等，映射为parameters作为控制动画切换的一部分条件。
+
+所有的需要控制主角动画切换的建议全部映射为parameters，但是也要考虑数量和animator的连线，避免成为蜘蛛网。
+
+
