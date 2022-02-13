@@ -12,6 +12,8 @@ PlayerSMBEvents为Animator中使用的SMB，其继承于unity的StateMachineBeha
 * PlayerSMBEvent的时间点是动画的normalizedtime。
 * 修该类名会使该类上所有序列化数据丢失。
 
+ ![](https://github.com/Iambananayeah/first/blob/master/SMBWiki_Pcitures/PlaySMBEvents.png)
+
 # SMBEvent和SMBEventTimeStamp
 * SMBEvent是PlayerSMBEvents上的动画事件的抽象基类，SMBEventTimeStamp继承于SMBEvent，意思是时间点事件，在state运行至相应的时间点时触发事件；
 * 如需要拓展更多事件。继承SMBEventTimeStamp并实现事件触发时的行为接口后，在PlayerSMBEvents类里添加该类事件的list并加入初始化函数中；
