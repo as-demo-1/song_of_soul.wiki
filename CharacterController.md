@@ -2,37 +2,31 @@
 
 ## 简介
 
-包含了MovementScript，PlayerClimbController和PlayerController
-
-实现了对角色的基础控制要求
-
-## MovementScript
-
-​	基础移动类，对数据做运算并返回结果。
-
-## PlayerClimbController
-
-​	角色攀爬控制类，对攀爬状态进行判断和实现攀爬功能
+角色控制以PlayerController类为核心。主要框架为每次update时，从PlayerInput获取输入，在PlayerAnimatorParamsMapping类中将玩家的输入
+映射到Animator中的对应参数。同时玩家的其他状态参数，如跳跃剩余次数、能否使用某能力等，也将被映射到Animator中，由以上参数决定玩家的Animator
+状态。本项目习惯将玩家状态称为state，将类似“能否跳跃”这类标志称为statu。控制玩家需要动画和逻辑状态的统一，例如播放冲刺动画时玩家应同时处于有向前速度的状态
+且不能跳跃。可以认为Animator状态机就是玩家的状态机，当玩家的Animator切换到某状态后，其在逻辑上也要处于对应的状态，具体的state在类PlayerStatesBehaviour中，
+statu在类PlayerStatusDic中详细说明，逻辑状态的对应切换由State Machine Behavior（SMB，另有文档说明）来完成。逻辑状态的代码在LaterUpdate中执行。
 
 ***
 
 ## PlayerController
-PlayerController是控制player行为以及动画切换的类，与player动画切换，行为控制，角色功能的相关的在此类中控制或者调用。
+PlayerController是控制player的主要门户，由此类直接访问玩家的刚体组件，其他类访问玩家刚体必须通过封装后的方法。其他类也主要通过PlayerController传递信息。
 
 ### PlayerAnimatorStatesControl
-animator上的SMBEvent事件在此类中进行一些逻辑控制，比如主角idle状态下可走跑攻击。State后续会映射至animator的parameters中，控制animator的切换。
+对animator的控制进行管理。SMB调用其ChangePlayerState方法来同步玩家的动画和逻辑状态。State会映射至animator的parameters中，控制animator的切换。
 
-###  PlayerStatusBehaviour
-主角的animator行为控制写在此处，新增state行为可以在enum中增加，并在animator上配置字段控制行为的切换。最后在相应的函数中写出对该state下主角行为的控制。
+###  PlayerStatesBehaviour
+对玩家逻辑状态的控制，描述各个state在enter,update和exit时的行为，新增state行为应在enum中增加。可以将玩家的一个行为单独成类，在PlayerStatesBehaviour中进行调用。
 
 ### PlayerAnimatorParamsMapping
-主角新增animator上的parameter时请写在此处，并写下控制代码。比如说按键或者status状态
+主角新增animator上的parameter时请同时写在此处，并且建立正确的同步映射。一般来说，玩家按键的输入在每次update中都进行参数的映射，而例如“跳跃剩余次数”这类参数则在其每次被写入后同步到Animator。
 
 ### PlayerStatusDic
-主角一些行为状态status（区别于主角的state），可以理解为主角的一些flag比如攻击状态中设置硬直的flag。最终将会映射至animator上并控制动画切换
-* 如需要新增flag写在构造函数中；
-* 可在animator的PlayerSMBEvents上配置此字段；
-* 考虑将其与主角的state一起，共同控制主角动画的切换。
+主角一些行为状态status（区别于主角的state），表示玩家能否使用某能力。statu更新后将同步到Animator的对应参数中。
+* 如需要新增flag请在枚举中添加，并在构造函数中初始化；
+* SMB通过SetPlayerStatusFlag方法改变statu，例如在冲刺时禁用跳跃。一些组件如黏胶也调用该方法。；
+*PlayerStatusFlag类中的status值为statuFlag && buffFlag。前者为主观标志，例如在攻击时短暂不能进行下一次攻击，则更改前者为false。黏胶等客观因素更改后者。PlayerStatusFlagWithMana为增加了法力消耗判定的子类。
 
 
 ***
