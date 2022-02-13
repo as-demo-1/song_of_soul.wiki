@@ -1,15 +1,15 @@
 # PlayerSMBEvents 
-PlayerSMBEvents继承于unity的StateMachineBehaviour基类，所以可以被添加至animator的state上作为animator运行至此state上时触发一些行为。
-在PlayerSMBEvents上配置SMBEvent（相当于是state上的动画事件），利用此机制控制主角动画状态机上的行为。
+PlayerSMBEvents为Animator中使用的SMB，其继承于unity的StateMachineBehaviour，所以可以被添加至animator的state上作为animator运行至此state上时触发一些行为。
+在PlayerSMBEvents上配置SMBEvent（相当于是state上的动画事件），利用此机制同步玩家的动画和逻辑状态。
+
 ## 使用方法
 1. 在主角的animator的state上的inspector窗口下添加行为，选择PlayerSMBEvents；
 2. 在界面上配置字段，用于控制主角的行为切换；
-3. threshold字段的意思是进入state时判断是否小于该threshold值时从零开始到目前的时间点触发所有事件。因为animator进入state时并不是从零开始计算normalizedtime.一般情况下无特殊的state切换情况不需要关注此值，如果发现进入state时，时间点为零附近的事件有时无法被触发，则考虑将该值调整大一点。
+
 
 ### 注意：
 * 大部分情况下，主角animator上每一个state都应该在SMBStateData中配置一个state，时间为零。作为主角animator进入此动画时的主角行为状态；
-* animator上state的时间是由动画clip的长短来决定的，如果修改动画时不是整体改变动画clip的长度。那么可能事件点和动画表现对不上，比如修改攻击动画的后摇长度时，在动画clip上将一部分片图片后移一段距离，这样该state的整体时间点都会有问题，因为时间点是normalizedtime。如果整体修改动画的长度比如修改采样率，那么normalizedtime也不会有改变；
-* 相当于是animationclip的动画事件的简陋版，可以用动画事件代替；
+* PlayerSMBEvent的时间点是动画的normalizedtime。
 * 修该类名会使该类上所有序列化数据丢失。
 
 # SMBEvent和SMBEventTimeStamp
