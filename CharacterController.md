@@ -23,7 +23,7 @@ PlayerController是控制player的主要门户，由此类直接访问玩家的�
 主角一些行为状态status（区别于主角的state），表示玩家能否使用某能力。statu更新后将同步到Animator的对应参数中。
 * 如需要新增flag请在枚举中添加，并在构造函数中初始化；
 * SMB通过SetPlayerStatusFlag方法改变statu，例如在冲刺时禁用跳跃。一些组件如黏胶也调用该方法；
-* PlayerStatusFlag类中的status值为statuFlag && buffFlag。前者为主观标志，例如在攻击时短暂不能进行下一次攻击，则更改前者为false。黏胶等客观因素更改后者。PlayerStatusFlagWithMana为增加了法力消耗判定的子类；
+* PlayerStatusFlag类中的status值为statuFlag && buffFlag && LearnFlag。statuFlag为主观标志，例如在攻击时短暂不能进行下一次攻击，则更改前者为false。黏胶等客观因素更改buffFlag。LearnFlag表示玩家是否已经习得了该技能。PlayerStatusFlagWithMana为增加了法力消耗判定的子类；
 
 
 ***
