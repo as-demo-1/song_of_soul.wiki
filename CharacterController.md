@@ -2,8 +2,7 @@
 
 ## 简介
 
-  角色控制以PlayerController类为核心。主要框架为每次update时，从PlayerInput获取输入，在PlayerAnimatorParamsMapping类中将玩家的输入映射到Animator中的对应参数。同时玩家的其他状态参数，如跳跃剩余次数、能否使用某能力等，也将被映射到Animator中，由以上参数决定玩家的Animator状态。本项目习惯将玩家状态称为state，将类似“能否跳跃”这类标志称为statu。
-  控制玩家需要动画和逻辑状态的统一，例如播放冲刺动画时玩家应同时处于有向前速度的state且不能跳跃的statu。可以认为Animator状态机就是玩家的状态机，当玩家的Animator切换到某状态后，其在逻辑上也要处于对应的状态（具体的state行为在类PlayerStatesBehaviour中，statu在类PlayerStatusDic中详细说明）。逻辑状态的对应切换由State Machine Behavior（SMB，另有文档说明）来完成。逻辑状态的代码在LaterUpdate中执行。
+  角色控制以PlayerController类为核心。主要框架为每次update时，从PlayerInput获取输入，在PlayerAnimatorParamsMapping类中将玩家的输入映射到Animator中的对应参数。同时玩家的其他状态参数，如跳跃剩余次数、能否使用某能力等，也将被映射到Animator中，由以上参数决定玩家的Animator状态。本项目习惯将玩家状态称为state，将类似“能否跳跃”这类标志称为statu。控制玩家需要动画和逻辑状态的统一，例如播放冲刺动画时玩家应同时处于有向前速度的state且不能跳跃的statu。可以认为Animator状态机就是玩家的状态机，当玩家的Animator切换到某状态后，其在逻辑上也要处于对应的状态（具体的state行为在类PlayerStatesBehaviour中，statu在类PlayerStatusDic中详细说明）。逻辑状态的对应切换由State Machine Behavior（SMB，另有文档说明）来完成。逻辑状态的代码在LaterUpdate中执行。
 
 ***
 
@@ -14,7 +13,7 @@ PlayerController是控制player的主要门户，由此类直接访问玩家的�
 对animator的控制进行管理。SMB调用其ChangePlayerState方法来同步玩家的动画和逻辑状态。State会映射至animator的parameters中，控制animator的切换。
 
 ###  PlayerStatesBehaviour
-对玩家逻辑状态的控制，描述各个state在enter,update和exit时的行为，新增state行为应在enum中增加。可以将玩家的一个行为单独成类，在PlayerStatesBehaviour中进行调用。
+对玩家逻辑状态的控制，目前已重构为Dictionary<EPlayerState,PlayerAction>模式，在各个玩家状态（PlayerState）start、update、end时执行对应逻辑。如需添加新的玩家的逻辑行为，请在enum EPlayerState中增加新的枚举，对应行为逻辑类应该继承PlayerAction，然后在初始化时添加到字典中。PlayerAction的子类写在PlayerStateActions__文件中。
 
 ### PlayerAnimatorParamsMapping
 主角新增animator上的parameter时请同时写在此处，并且建立正确的同步映射。一般来说，玩家按键的输入在每次update中都进行参数的映射，而例如“跳跃剩余次数”这类参数则在其每次被写入后同步到Animator。
