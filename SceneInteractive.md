@@ -16,7 +16,7 @@ item 为物体，该物体挂载到container下面，item包括normal，target, 
 * 创建NewInact/Inactchild 里面的功能
 * 目前实现了save存档，portal传送门，dialog对话，judge判断，fulltext全屏文本, drop掉落, move移动
 
-## 例子
+#### 例子
 比如创建一个可对话的npc，首先创建container和2个item，item分别为normal, target
 将target的itemprefabpoint放在npc旁边，然后将normal放在npc的itenprefab
 创建Newinact/dialog, Newinact/move, 将move放在normal，将dialog放在move的next
@@ -24,7 +24,7 @@ item 为物体，该物体挂载到container下面，item包括normal，target, 
 这样，点击w就可以移动到target的位置，然后触发对话了
 
 
-------old-------
+# ------old-------
 ### 如何新增可交互物体？
 1. 在路径Scripts/SceneInteractive/ScriptableObject/children创建so文件
 ```
